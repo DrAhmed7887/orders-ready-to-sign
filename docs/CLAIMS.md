@@ -12,7 +12,7 @@ and the results drift apart.
 | A blood-test-only filter finds 481 per 1,000 (445–517) single-visit kidney markers; "48.1 %"; "the other 52 %" | `eval/results/nhanes.json` (primary) | same | same |
 | 524 per 1,000 (441–606; n = 360) repeat-ACR orders ≥ 30 again on a first-morning urine within 10 days (not 3-month persistence); "52.4 %"; "about half" | `eval/results/nhanes.json` (secondary) | same | same |
 | 13.5 per 1,000 not flagged but high on the second sample | `eval/results/nhanes.json` (secondary) | same | same |
-| 7 of 8 CDC figures reproduced exactly | `eval/results/nhanes.json` (published_check) | same | same |
+| 7 of 8 figures in the CDC's 2009–2010 analytic note reproduced exactly (not the 2,216-adult 2021–2023 cohort) | `eval/results/nhanes.json` (published_check) | same | same |
 | 953 per 1,000 (904–977) never told; "19 in 20"; n = 313 | `eval/results/nhanes_people.json` (2021–2023) | `python3 eval/nhanes/people.py` | same |
 | 218 per 1,000 (151–304) not on an ACE inhibitor or ARB; "1 in 5"; n = 204 | `eval/results/nhanes_people.json` (2017–2020) | same | same |
 | Workflow diagram, real trace: 2,112 loaded, S1b 404 (on one visit S1b = ACR ≥ 30), notes/S1c/suppression not run; median case of 82 with diabetes, hypertension, S1b and eGFR ≥ 60 (restriction added after the first pick; both in nhanes_trace.md): woman, 60s, eGFR 105, ACR 98 → 31 | `eval/results/nhanes_trace.json` | `python3 eval/nhanes/trace.py` | `tests/test_workflow_claims.py` (and `docs/diagram/build.mjs` refuses to build if the trace changes) |
@@ -40,6 +40,7 @@ and the results drift apart.
 | Epic Sepsis Model external validation: report sensitivity, PPV, alert burden and value over timely usual care (AUC 0.63; missed 67 % of sepsis; alerts on 18 % of hospitalisations) | Wong et al., JAMA Intern Med 2021, doi:10.1001/jamainternmed.2021.2626 | PubMed record (16 Nov 2026) |
 | PhysioNet/CinC Challenge 2019: utility score, hidden test sets from three hospital systems, generalisation gap | Reyna et al., Crit Care Med 2020, doi:10.1097/CCM.0000000000004145 | PubMed record (16 Nov 2026) |
 | TREWS: prospective multi-site study tying alerts confirmed by clinicians to outcomes | Adams et al., Nat Med 2022, doi:10.1038/s41591-022-01894-0 | PubMed record (16 Nov 2026) |
+| CDSS-enabled opportunistic CKD screening, one primary care centre, one year: 1,892 of 7,722 targets flagged (24.5 %); 1,774 (93.8 %) completed screening; 104 new CKD cases (5.9 %); reagents EUR 0.51 per person screened and EUR 11.14 per case detected | López-Garrigós et al., Diagnostics (Basel) 2025 (PubMed date), doi:10.3390/diagnostics16010008, PMID 41515503, PMC12785800 | PubMed abstract XML via NCBI E-utilities efetch (21 Nov 2026); every number above read in the abstract. Place checked in PMC12785800 full text (Europe PMC): "The pilot study was carried out at the San Juan PCC", Primary Care, Department Alicante-Sant Joan, San Juan de Alicante, Spain; study period 1 June 2023–30 June 2024. The abstract itself names neither place nor country |
 | CDC analytic note, NHANES 2009–2010 ALB_CR_F (n = 5,247; means 23.7 / 15.9 mg/g; 7.7 % / 3.4 %) | CDC/NCHS codebook ALB_CR_F | CDC page |
 
 ## Illustrative, not measured
